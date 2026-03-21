@@ -80,12 +80,12 @@ After installing driver disk will appear. Remember to pick correct version for y
 ### Windows Guest Setup
 
 1. Install necessary tools:
-- Install Looking Glass Host (https://looking-glass.io/downloads)
+- Install [Looking Glass Host](https://looking-glass.io/downloads)
   - Verify if the host service is set to "Automatic" auto-start (Run -> services.msc)
 - Install VirtIO drivers from mounted ISO (run virtio-win-guest-tools.exe)
-- Install SPICE Guest Tools (https://www.spice-space.org/download/windows/spice-guest-tools/spice-guest-tools-latest.exe)
+- Install [SPICE Guest Tools](https://www.spice-space.org/download/windows/spice-guest-tools/spice-guest-tools-latest.exe)
 - Install your GPU drivers (and MSI Afterburner if you want to overclock your GPU).
-- Install and configure Virtual Display Driver (https://github.com/VirtualDrivers/Virtual-Display-Driver/releases) using VDD control app.
+- Install and configure [Virtual Display Driver](https://github.com/VirtualDrivers/Virtual-Display-Driver/releases) using VDD control app.
 2. Disable sleep and monitor sleep in Windows
 3. Shutdown the VM for now.
 4. Set Video hardware from "QXL/VGA" to "None" in the VM settings (you don't need it anymore)
