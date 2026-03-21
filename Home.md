@@ -15,7 +15,6 @@
 This guide is written based on my setup - Arch Linux (KDE + SDDM, Wayland), AMD dGPU (RX 6600) as the primary GPU for Linux and NVIDIA dGPU (RTX 5080) is secondary (for games and Windows VM).
 
 ### Known issues
-- Looking Glass sometimes takes 1 or 2 minutes to connect to Windows VM
 - This setup does not work with GNOME + GDM, it looks VM binds to NVIDIA GPU even with all environment variables. Probably it can be fixed but we didn't find a fix for now
 - Jellyfin app always binds to NVIDIA GPU, workaround: use Jellyfin in your browser instead of application
 
