@@ -65,6 +65,9 @@ For example, for 32 MB: `SIZE_HERE = 32 * 1024 * 1024 = 33554432`
 
 12. Add your dedicated (passthrough) GPU to the VM using Add Hardware -> PCI. Keep in mind to add all IOMMU group devices (for example a GPU Audio Driver).
 
+> [!WARNING]
+> If you notice your GPU doesn't handle passthrough well (you see weird bugs, the VM not working at all or you have an nvidia reset bug) it's recommended that you dump and modify your GPU ROM (vBIOS) and include it to your GPU device XML settings. It won't be covered in this tutorial, but we recommend this one: [GPU ROM dumping tutorial by risingprismtv](https://gitlab.com/risingprismtv/single-gpu-passthrough/-/wikis/6)-Preparation-and-placing-of-the-ROM-file)
+
 13. Switch to VFIO driver using `sudo gpu-vfio`
 
 13. Save the changes, start the VM and install Windows.
