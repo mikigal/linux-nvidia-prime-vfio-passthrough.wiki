@@ -21,7 +21,7 @@ Download all scripts from this repository, make them executable (`chmod +x`) - y
 
 <sup>1</sup> AMD only  
 <sup>2</sup> Intel only  
-<sup>3</sup> If you don't have this setting, don't worry - it is not present on most motherboards
+<sup>3</sup> If you don't have this setting, don't worry - it is not present on most motherboards  
 <sup>4</sup> If you plan to use two dGPUs (AMD + NVIDIA), disable the iGPU in the BIOS, otherwise leave it enabled
 
 ### IOMMU Groups Verification
