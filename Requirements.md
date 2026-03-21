@@ -1,0 +1,59 @@
+### Requirements
+Before starting, you need to have:
+- 2 GPUs - an NVIDIA dGPU and any non-NVIDIA dGPU/iGPU
+- A clean Linux installation with a working KDE + SDDM on Wayland, without any GPU drivers or additional kernel modules installed
+- Displays are connected to the AMD dGPU or iGPU
+- 32-bit repositories enabled
+- Valid IOMMU groups for passthrough (see the next steps)
+
+Download all scripts from this repository, make them executable (`chmod +x`) - you will need it later.
+ 
+### BIOS Settings
+| Parameter                   | Value    |
+|-----------------------------|----------|
+| SVM <sup>1</sup>            | Enabled  |
+| VT-x <sup>2</sup>           | Enabled  |
+| VT-d <sup>2</sup>           | Enabled  |
+| IOMMU                       | Enabled  |
+| SR-IOV                      | Disabled |
+| DMA Protection <sup>3</sup> | Disabled |
+
+<sup>1</sup> AMD only  
+<sup>2</sup> Intel only  
+<sup>3</sup> If you don't have this setting, don't worry - it is not present on most motherboards
+
+### IOMMU Groups Verification
+There are specific requirements for IOMMU groups - no other devices can share a group with NVIDIA (because all devices in the group must be passed through together).
+
+Run the `check-iommu-groups.sh` script and locate any groups containing NVIDIA devices.
+
+Example where you can proceed:
+```bash
+# All NVIDIA devices are in the same group (in this case group 13)
+Group 13:
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GB203 [GeForce RTX 5080] [10de:2c02] (rev a1)
+01:00.1 Audio device [0403]: NVIDIA Corporation GB203 High Definition Audio Controller [10de:22e9] (rev a1)
+
+# There are multiple groups with NVIDIA devices, but each group contains only NVIDIA devices
+Group 13:
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GB203 [GeForce RTX 5080] [10de:2c02] (rev a1)
+
+Group 14:
+01:00.1 Audio device [0403]: NVIDIA Corporation GB203 High Definition Audio Controller [10de:22e9] (rev a1)
+```
+
+Example where passthrough will NOT work:
+```bash
+# Other devices are in the same group as NVIDIA
+Group 13:
+01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GB203 [GeForce RTX 5080] [10de:2c02] (rev a1)
+01:00.1 Audio device [0403]: NVIDIA Corporation GB203 High Definition Audio Controller [10de:22e9] (rev a1)
+02:00.0 Non-Volatile memory controller [0108]: Samsung Electronics Co Ltd NVMe SSD Controller S4LV008[Pascal] [144d:a80c]
+```
+
+If your IOMMU groups look correct, you can continue.  
+If not, try moving the NVIDIA GPU to a different PCIe slot. If that doesn't help, workarounds may exist, but they are not covered in this guide.
+
+Note these values - you will need them later:
+- PCIe addresses (in this example: `01:00.0` and `01:00.1`)
+- Vendor and Product IDs (in this example: `10de:2c02` and `10de:22e9`)
