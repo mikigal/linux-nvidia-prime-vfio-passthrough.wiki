@@ -4,7 +4,7 @@
 - It is possible to run a Windows virtual machine with NVIDIA GPU PCIe passthrough without requiring a system reboot
 - VM display is handled via Looking Glass with clipboard, high refresh rate and HDR support
 
-**Limitations**
+### Limitations
 - Wayland is required, X11 is not supported
 - You cannot use the NVIDIA GPU on Linux and in a Windows VM at the same time
 - The setup *may*  may require additional steps (I was unable to get it working on GNOME + GDM). With more "low-level" WMs like Hyprland, the chances of success are higher since you have more control.
@@ -13,7 +13,7 @@
 
 This guide is written based on my setup - Arch Linux (KDE + SDDM, Wayland), AMD dGPU (RX 6600) as the primary GPU for Linux and NVIDIA dGPU (RTX 5080) is secondary (for games and Windows VM).
 
-**Known issues**
+### Known issues
 - Looking Glass sometimes takes 1 or 2 minutes to connect to Windows VM
 - This setup does not work with GNOME + GDM, it looks VM binds to NVIDIA GPU even with all environment variables. Probably it can be fixed but we didn't find a fix for now
 - Jellyfin app always binds to NVIDIA GPU, workaround: use Jellyfin in your browser instead of application
