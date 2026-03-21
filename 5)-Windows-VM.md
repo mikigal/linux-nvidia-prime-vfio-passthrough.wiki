@@ -11,7 +11,8 @@
 
 6. Go to the settings of the created VM and open the XML editor. The code starts with `<domain type="kvm">` — add `xmlns:qemu="http://libvirt.org/schemas/domain/qemu/1.0"` before `type`.
 
-**Important:** Save the XML changes only after completing all modifications. Saving earlier may cause some of the changes to be removed.
+> [!WARNING]
+> Save the XML changes only after completing all modifications. Saving earlier may cause some of the changes to be removed.
 
 7. Make sure the mode parameter in the `cpu` section is set to `host-passthrough`.
 8. Add to `cpu` section:
@@ -21,19 +22,19 @@
 
 7. Modify the `clock` section so it looks like this:
 ```xml
-  <clock offset="localtime">
-    <timer name="hpet" present="yes"/>
-    <timer name="hypervclock" present="yes"/>
-  </clock>
+<clock offset="localtime">
+  <timer name="hpet" present="yes"/>
+  <timer name="hypervclock" present="yes"/>
+</clock>
 ```
 
 8. Modify **Devices -> Disk** so it looks like this (remember to set your own path to the VM disk):
 ```xml
-    <disk type="file" device="disk">
-      <driver name="qemu" type="qcow2" cache="none" io="native" discard="unmap"/>
-      <source file="/path/to/disk.qcow2"/>
-      <target dev="vda" bus="virtio"/>
-    </disk>
+<disk type="file" device="disk">
+  <driver name="qemu" type="qcow2" cache="none" io="native" discard="unmap"/>
+  <source file="/path/to/disk.qcow2"/>
+  <target dev="vda" bus="virtio"/>
+</disk>
 ```
 
 9. In the **Devices** section, add:
@@ -41,6 +42,8 @@
 <input type='mouse' bus='virtio'/>
 <input type='keyboard' bus='virtio'/>
 ```
+> [!TIP]
+> It's expected you won't be able to remove PS/2 mouse and keyboard devices. Leave them as they are.
 
 10. Modify the `memballoon` section so it looks like this (after saving, make sure the amount of RAM assigned to the VM has not changed — if it has, correct it):
 ```xml
