@@ -67,9 +67,9 @@ For example, for 32 MB: `SIZE_HERE = 32 * 1024 * 1024 = 33554432`
 13. Save the changes, start the VM and install Windows.
 
 14. While selecting drive to install Windows you will notice there's no avaiable drive. You need to install VirtIO controller driver - follow the instructions
-![Missing drive](images/disk-virtio-1.png)
-![Pick VirtIO driver files](images/disk-virtio-2.png)
-![Install driver](images/disk-virtio-3.png)
+![Missing drive](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/blob/main/images/disk-virtio-1.png)
+![Pick VirtIO driver files](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/blob/main/images/disk-virtio-2.png)
+![Install driver](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/blob/main/images/disk-virtio-3.png)
 
 After installing driver disk will appear. Remember to pick correct version for your OS (Windows 11 or 10)
 
