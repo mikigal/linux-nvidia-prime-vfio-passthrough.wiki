@@ -6,8 +6,11 @@ Before starting, you need to have:
 - 32-bit repositories enabled
 - Valid IOMMU groups for passthrough (see the next steps)
 
-> [!WARNING]
+> [!NOTE]
 > Keep in mind this guide was tested on and written mainly for **Arch Linux** and **KDE Plasma 6**. It can work on other display environments or distros but it wasn't tested and you will have to use different commands or modify different files for certain steps.
+
+> [!CAUTION]
+> IOMMU has to be enabled in your BIOS for this to work. Also it's important that you disable all DMA protections like pre-boot DMA protection or kernel DMA protection.
 
 Download all scripts from this repository, make them executable (`chmod +x`) - you will need it later.
  
