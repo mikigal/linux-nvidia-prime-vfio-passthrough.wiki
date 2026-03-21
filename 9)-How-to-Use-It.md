@@ -12,6 +12,9 @@ __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRA
 
 From that point on, you can launch those applications from the GUI using the NVIDIA GPU. For other window managers or desktop environments, refer to their documentation on editing application launchers.
 
+> [!TIP]
+> If you launch games not from Steam but from app icons directly, you also have to add `gpu-prime` to that particular game!
+
 - **Important:** Steam itself (the launcher) must also be started with `gpu-prime`
 
 3. You can launch Looking Glass from the GUI in fullscreen mode, while resolution-related parameters are configured in its configuration file.
