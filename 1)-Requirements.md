@@ -9,18 +9,20 @@ Before starting, you need to have:
 Download all scripts from this repository, make them executable (`chmod +x`) - you will need it later.
  
 ### BIOS Settings
-| Parameter                   | Value    |
-|-----------------------------|----------|
-| SVM <sup>1</sup>            | Enabled  |
-| VT-x <sup>2</sup>           | Enabled  |
-| VT-d <sup>2</sup>           | Enabled  |
-| IOMMU                       | Enabled  |
-| SR-IOV                      | Disabled |
-| DMA Protection <sup>3</sup> | Disabled |
+| Parameter                   | Value      |
+|-----------------------------|------------|
+| SVM <sup>1</sup>            | Enabled    |
+| VT-x <sup>2</sup>           | Enabled    |
+| VT-d <sup>2</sup>           | Enabled    |
+| IOMMU                       | Enabled    |
+| SR-IOV                      | Disabled   |
+| DMA Protection <sup>3</sup> | Disabled   |
+| Integrated GPU <sup>4</sup> | It depends |
 
 <sup>1</sup> AMD only  
 <sup>2</sup> Intel only  
 <sup>3</sup> If you don't have this setting, don't worry - it is not present on most motherboards
+<sup>4</sup> If you plan to use two dGPUs (AMD + NVIDIA), disable the iGPU in the BIOS, otherwise leave it enabled
 
 ### IOMMU Groups Verification
 There are specific requirements for IOMMU groups - no other devices can share a group with NVIDIA (because all devices in the group must be passed through together).
