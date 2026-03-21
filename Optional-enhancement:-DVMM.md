@@ -1,5 +1,5 @@
-### [DVMM](https://github.com/SocketByte/dvmm)
-DVMM is a simple tray application that allows you to easily track your current GPU state (either VFIO or PRIME) and launch your VM + Looking Glass automatically with just one button click. It also monitors your Looking Glass instance and when closed, automatically shutdowns your VM.
+### DVMM
+[DVMM](https://github.com/SocketByte/dvmm) is a simple tray application that allows you to easily track your current GPU state (either VFIO or PRIME) and launch your VM + Looking Glass automatically with just one button click. It also monitors your Looking Glass instance and when closed, automatically shutdowns your VM.
 
 It uses standard dbus tray protocol ([StatusNotifierItem](https://www.freedesktop.org/wiki/Specifications/StatusNotifierItem/)) so it should work on any DE that implements it. (KDE and GNOME both support it well)
 
