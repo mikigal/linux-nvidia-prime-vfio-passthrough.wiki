@@ -1,0 +1,50 @@
+### Drivers Installation
+Install required packages:
+```bash
+sudo pacman -S mesa vulkan-radeon \
+    nvidia-open nvidia-utils nvidia-settings nvidia-prime  \
+    lib32-mesa lib32-nvidia-utils \
+    libva libva-utils \
+    linux-headers dkms \
+    xorg-xwayland
+```
+
+**Important:** You must use open-source NVIDIA drivers. If you are using a custom kernel (e.g. linux-zen), install `nvidia-open-dkms` instead of `nvidia-open`.
+
+### Configuration
+1. Create the following files (create directories if they don't exist) and add the required values:
+
+```bash
+# /etc/sddm.conf.d/10-wayland.conf
+# Force SDDM to run on Wayland and prevent it from claiming the NVIDIA GPU
+
+[General]
+DisplayServer=wayland
+GreeterEnvironment=QT_WAYLAND_SHELL_INTEGRATION=layer-shell
+
+[Wayland]
+CompositorCommand=kwin_wayland --drm --no-lockscreen --no-global-shortcuts
+```
+
+```bash
+# /etc/environment.d/envvars.conf
+# Use AMD as the default GPU
+
+__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.json
+LIBVA_DRIVER_NAME=radeonsi
+__GLX_VENDOR_LIBRARY_NAME=mesa
+```
+
+3. Run `sudo mkinitcpio -P` and reboot your system.
+
+### PRIME Testing
+After rebooting, install Steam (the easiest way to test PRIME).
+
+1. Run Steam using `gpu-prime steam`
+2. Once launched, check `nvidia-smi` - you should see the Steam process.
+3. Install any game (native or well-supported via Proton) and add the following launch options in game settings: 
+```
+__NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia LIBVA_DRIVER_NAME=nvidia __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+```
+4. Verify again using `nvidia-smi` and in-game performance if the NVIDIA GPU is being used. If everything works at this stage and you see Steam and game in `nvidia-smi, you can continue.
