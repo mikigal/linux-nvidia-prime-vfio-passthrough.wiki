@@ -8,7 +8,7 @@ __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRA
 ```
 
 2. For desktop applications that you want to run on the NVIDIA GPU, open the KDE Menu Editor and prepend the executable with `gpu-prime`, for example: `gpu-prime /usr/bin/steam`
-![KDE Editor](images/kde-editor.png)
+![KDE Editor](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/blob/main/images/kde-editor.png)
 
 From that point on, you can launch those applications from the GUI using the NVIDIA GPU. For other window managers or desktop environments, refer to their documentation on editing application launchers.
 
