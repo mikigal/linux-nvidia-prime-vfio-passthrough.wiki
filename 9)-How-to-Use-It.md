@@ -1,3 +1,5 @@
+### How to Use It
+
 After completing the installation, a few additional tweaks are needed for a smoother workflow.
 
 1. For every Steam game you want to run on Linux using the NVIDIA GPU, add the following launch parameters (you can also include any additional Proton parameters if needed):
