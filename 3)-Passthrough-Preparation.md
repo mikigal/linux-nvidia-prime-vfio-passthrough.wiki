@@ -11,7 +11,12 @@ Additionally:
 - For AMD CPUs: add `amd_iommu=on`
 - For Intel CPUs: add `intel_iommu=on`
 
-5. Create the following files:
+2. Ensure your NVIDIA Persistence Daemon is disabled globally:
+```bash
+sudo systemctl disable nvidia-persistenced
+```
+
+3. Create the following files:
 
 ```bash
 # /etc/modprobe.d/gpu-order.conf
