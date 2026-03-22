@@ -97,9 +97,7 @@ After installing driver disk will appear. Remember to pick correct version for y
 ```bash
 yay -S looking-glass
 ```
-7. Run `looking-glass-client` and verify if it works.
-8. Set resolution and refresh rate in Windows to match your display parameters. If your refresh rate or resolution is not available open VDD Control app, go to Tools -> XML Editor -> Resolution and add your resolution here, apply and press Restart Driver. Go again to Windows settings and set added resolution/refresh rate. Note: Sometimes VDD Control app crashes while exiting XML Editor menu, just close it, and try again
-9. Edit looking-glass-client.ini and to enable fullscreen mode by default
+7. Edit looking-glass-client.ini to enable fullscreen mode by default
 ```bash
 # /etc/looking-glass-client.ini
 # Replace WIDTH and HEIGHT with your display resolution
@@ -108,6 +106,8 @@ yay -S looking-glass
 size=WIDTHxHEIGHT
 fullScreen=yes
 ```
+8. Run `looking-glass-client` and verify if it works.
+9. Set resolution and refresh rate in Windows to match your display parameters. If your refresh rate or resolution is not available open VDD Control app, go to Tools -> XML Editor -> Resolution and add your resolution here, apply and press Restart Driver. Go again to Windows settings and set added resolution/refresh rate. Note: Sometimes VDD Control app crashes while exiting XML Editor menu, just close it, and try again
 
 ### Bluetooth
 Passing single Bluetooth device into VM is not possible. If you plan to use Bluetooth device inside VM you have to pass whole Bluetooth host (while VM is working Bluetooth won't be accesible in host). Go to VM settings -> Add Hardware -> USB Host Device and pick your Bluetooth device. 
