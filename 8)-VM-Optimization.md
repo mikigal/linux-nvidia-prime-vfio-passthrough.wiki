@@ -1,5 +1,5 @@
 ### VM Optimization
-Do not skip this section - with all optimizations applied, I achieved only about 5% lower performance compared to a bare-metal Windows installation (both CPU and GPU).
+Do not skip this section - with all optimizations applied, this VM is reaaaaaally quick. Measured about ~5% difference compared to a bare-metal Windows installation which is quite honestly really impressive. 
 
 1. Open the XML editor for your VM.
 
