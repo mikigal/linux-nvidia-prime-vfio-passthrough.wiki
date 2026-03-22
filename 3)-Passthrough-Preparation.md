@@ -15,6 +15,8 @@ Additionally:
 ```bash
 sudo systemctl disable nvidia-persistenced
 ```
+> [!NOTE]
+> NVIDIA Persistence Daemon will be loaded dynamically through `gpu-nvidia` and `gpu-vfio` scripts later.
 
 3. Create the following files:
 
