@@ -40,7 +40,7 @@ kvmfr
 options kvmfr static_size_mb=SIZE
 ```
 
-5. Edit the QEMU configuration - uncomment `cgroup_device_acl` and add `"/dev/kvmfr0"`. After modification, this section should look like:
+5. Edit the QEMU configuration - uncomment `cgroup_device_acl` and add `"/dev/kvmfr0"`. After modification, this section should look like this:
 
 ```bash
 # /etc/libvirt/qemu.conf
