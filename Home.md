@@ -24,5 +24,5 @@ This guide is written based on my setup - Arch Linux (KDE + SDDM, Wayland), AMD 
 - Jellyfin app always binds to NVIDIA GPU, workaround: use Jellyfin in your browser instead of application
 
 ### Authors
-- [Mikołaj Gałązka](https://github.com/mikigal) - research, testing, scripts, documentation
-- [Adam Grzegorzewski](https://github.com/SocketByte) - research, testing, documentation improvements, dvmm tool
+- [Mikołaj Gałązka](https://github.com/mikigal) - research, testing, scripts, guide
+- [Adam Grzegorzewski](https://github.com/SocketByte) - research, testing, guide improvements, dvmm tool
