@@ -5,6 +5,11 @@
 - VM display is handled via Looking Glass with clipboard, high refresh rate and HDR support
 - Minimal performance cost and latency - in testing, I achieved only around 5% lower GPU and CPU performance in the VM compared to bare-metal Windows, and the latency is imperceptible. PRIME offloading does not affect performance at all
 
+### Presentation
+
+https://www.youtube.com/watch?v=KDzlMwB48c4
+
+
 ### Limitations
 - Wayland is required, X11 is not supported
 - You cannot use the NVIDIA GPU on Linux and in a Windows VM at the same time
@@ -15,8 +20,8 @@
 This guide is written based on my setup - Arch Linux (KDE + SDDM, Wayland), AMD dGPU (RX 6600) as the primary GPU for Linux and NVIDIA dGPU (RTX 5080) is secondary (for games and Windows VM).
 
 ### Known issues
-- Seems like NVENC AV1 doesn't work properly in OBS for the moment
 - This setup does not work with GNOME + GDM, it looks VM binds to NVIDIA GPU even with all environment variables. Probably it can be fixed but we didn't find a fix for now
+- Seems like NVENC AV1 doesn't work properly in OBS for the moment
 - Jellyfin app always binds to NVIDIA GPU, workaround: use Jellyfin in your browser instead of application
 
 ### Authors
