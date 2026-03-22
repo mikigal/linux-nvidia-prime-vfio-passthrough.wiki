@@ -2,7 +2,7 @@
 Before starting, you need to have:
 - 2 GPUs - an NVIDIA dGPU and any non-NVIDIA dGPU/iGPU (preferably AMD but Intel should be fine too with minor tweaks, we unfortunately don't cover Intel in this guide since we have no way of testing it, please free to contribute your setups).
 - A clean Linux installation with a working KDE + SDDM on Wayland, without NVIDIA GPU drivers or additional kernel modules installed.
-- Displays are connected to the AMD dGPU or iGPU
+- Displays that are connected to the AMD dGPU or iGPU
 - 32-bit repositories enabled
 - Valid IOMMU groups for passthrough (see [IOMMU Groups Verification](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/wiki/1\)-Requirements#iommu-groups-verification))
 
