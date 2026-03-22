@@ -4,7 +4,7 @@ Before starting, you need to have:
 - A clean Linux installation with a working KDE + SDDM on Wayland, without NVIDIA GPU drivers or additional kernel modules installed.
 - Displays are connected to the AMD dGPU or iGPU
 - 32-bit repositories enabled
-- Valid IOMMU groups for passthrough (see [IOMMU Groups Verification](#IOMMU Groups Verification))
+- Valid IOMMU groups for passthrough (see [IOMMU Groups Verification](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/wiki/1\)-Requirements#iommu-groups-verification))
 
 > [!NOTE]
 > Keep in mind this guide was tested on and written mainly for **Arch Linux** and **KDE Plasma 6**. It can work on other display environments or distros but it wasn't tested and you will have to use different commands or modify different files for certain steps.
