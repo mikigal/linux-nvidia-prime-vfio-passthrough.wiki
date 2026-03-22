@@ -1,5 +1,6 @@
 ### Setup assumptions
 - By default, the system and applications run on the AMD dGPU or an integrated GPU to ensure maximum compatibility and stability
+- This guide assumes using KDE Plasma 6. It may or may not work with other DE's.
 - The user can run any application on the NVIDIA GPU using PRIME offloading without reconnecting monitors
 - It is possible to run a Windows virtual machine with NVIDIA GPU PCIe passthrough without requiring a system reboot
 - VM display is handled via Looking Glass with clipboard, high refresh rate and HDR support
