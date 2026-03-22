@@ -8,7 +8,7 @@ It uses standard dbus tray protocol ([StatusNotifierItem](https://www.freedeskto
 ## Setup
 1. Install dependencies:
 ```bash
-sudo pacman -S gtk3 libayatana-appindicator
+sudo pacman -S gtk3 libayatana-appindicator cmake
 ```
 2. Build the project using CMake
 ```bash
