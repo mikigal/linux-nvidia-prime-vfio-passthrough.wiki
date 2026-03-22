@@ -23,6 +23,7 @@ This guide is written based on my setup - Arch Linux (KDE + SDDM, Wayland), AMD 
 - We couldn't make GNOME + GDM work with this setup, probably because of some environment variables that we're unaware of. This is something we could improve in the future in this guide.
 - NVENC AV1 doesn't work properly in OBS for the moment
 - Jellyfin app always binds to NVIDIA GPU, workaround: use Jellyfin in your browser instead of application
+- Gamescope currently does not work with PRIME offloading
 
 ### Authors
 - [Mikołaj Gałązka](https://github.com/mikigal) - research, testing, scripts, guide
