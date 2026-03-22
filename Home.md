@@ -12,7 +12,7 @@ https://www.youtube.com/watch?v=KDzlMwB48c4
 
 
 ### Limitations
-- **The giant elephant in the room**: No, most anti-cheats will not work here, especially Vanguard. If you care about multiplayer games that don't run natively on Linux, then ~stop caring~ this guide will not be for you. 
+- **The giant elephant in the room**: No, most anti-cheats will not work here, especially Riot's ~rootkit~ Vanguard. If you care about multiplayer games that don't run natively on Linux, then ~stop caring~ this guide will not be for you. 
 - Wayland is required, X11 is not supported
 - You cannot use the NVIDIA GPU on Linux and in a Windows VM at the same time
 - Due to limitations of NVIDIA open-source drivers, only Turing (RTX 20xx / GTX 16xx) and newer GPUs are supported in this guide, but older GPUs MAY work with some very fine tuning.
