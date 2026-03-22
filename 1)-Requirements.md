@@ -66,7 +66,7 @@ Note these values - you will need them later:
 - PCIe addresses (in this example: `01:00.0` and `01:00.1`)
 - Vendor and Product IDs (in this example: `10de:2c02` and `10de:22e9`)
 
-# Modifying the scripts
+### Modifying the scripts
 The scripts provided in the repository may need to be modified a little if your PCIe GPU address isn't `01:00.0`.
 
 Open the downloaded scripts (`gpu-check.sh`, `gpu-nvidia.sh`, `gpu-prime.sh` and `gpu-vfio.sh` and look for this line:
