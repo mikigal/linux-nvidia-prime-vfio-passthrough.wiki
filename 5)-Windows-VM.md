@@ -112,4 +112,4 @@ fullScreen=yes
 ### Bluetooth
 Passing single Bluetooth device into VM is not possible. If you plan to use Bluetooth device inside VM you have to pass whole Bluetooth host (while VM is working Bluetooth won't be accesible in host). Go to VM settings -> Add Hardware -> USB Host Device and pick your Bluetooth device. 
 
-If you need Bluetooth on VM and host at the same time best way is to buy some cheap USB Bluetooth dongle and pass it to VM, while keep your built-in Bluetooth at host
+If you need Bluetooth on VM and host at the same time best way is to buy some cheap USB Bluetooth dongle and pass it to VM, whilst keeping  your built-in Bluetooth at host
