@@ -19,8 +19,8 @@ https://www.youtube.com/watch?v=KDzlMwB48c4
 This guide is written based on my setup - Arch Linux (KDE + SDDM, Wayland), AMD dGPU (RX 6600) as the primary GPU for Linux and NVIDIA dGPU (RTX 5080) is secondary (for games and Windows VM). As long as you have an AMD dGPU/iGPU and Nvidia dGPU you can safely follow this guide without changing anything.
 
 ### Known issues
-- This setup does not work with GNOME + GDM, it looks VM binds to NVIDIA GPU even with all environment variables. Probably it can be fixed but we didn't find a fix for now
-- Seems like NVENC AV1 doesn't work properly in OBS for the moment
+- We couldn't make GNOME + GDM work with this setup, probably because of some environment variables that we're unaware of. This is something we could improve in the future in this guide.
+- NVENC AV1 doesn't work properly in OBS for the moment
 - Jellyfin app always binds to NVIDIA GPU, workaround: use Jellyfin in your browser instead of application
 
 ### Authors
