@@ -39,8 +39,6 @@ kvmfr
 
 options kvmfr static_size_mb=SIZE
 ```
-> [!NOTE]
-> This size is specified in megabytes, so if you choose "64M" just enter 64.
 
 5. Edit the QEMU configuration - uncomment `cgroup_device_acl` and add `"/dev/kvmfr0"`. After modification, this section should look like:
 
