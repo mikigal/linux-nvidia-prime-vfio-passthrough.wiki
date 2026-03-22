@@ -5,7 +5,7 @@
 iommu=pt vfio-pci.ids=VID:PID,VID:PID nvidia_drm.modeset=1
 ```
 
-Replace `VID:PID` with the IDs of your NVIDIA devices gathered earlier. If you have more than one device in your IOMMU group, add additional `VID:PID` entries separated by commas.
+Replace `VID:PID` with the IDs of your NVIDIA devices gathered earlier. If you have more than one device in your IOMMU group then add additional `VID:PID` entries separated by commas.
 
 Additionally:
 - For AMD CPUs: add `amd_iommu=on`
