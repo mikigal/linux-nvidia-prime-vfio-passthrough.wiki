@@ -35,4 +35,4 @@ sleep 3
 ```bash
 sudo chmod +x ./autostart-dvmm.sh
 ```
-Add it through the KDE autostart settings GUI as a new autostart script.
+Add it through the KDE autostart settings GUI as a new autostart as login script.
