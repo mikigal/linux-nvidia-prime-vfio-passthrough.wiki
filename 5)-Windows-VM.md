@@ -45,7 +45,7 @@
 > [!TIP]
 > It's expected you won't be able to remove PS/2 mouse and keyboard devices. Leave them as they are.
 
-10. Modify the `memballoon` section so it looks like this (after saving, make sure the amount of RAM assigned to the VM has not changed — if it has, correct it):
+10. Modify the `memballoon` section so it looks like this:
 ```xml
 <memballoon model="none"/>
 ```
