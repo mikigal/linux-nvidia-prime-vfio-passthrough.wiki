@@ -83,7 +83,7 @@ Loaded NVIDIA driver successfully
 ```
 
 3. Verify that PRIME offloading still works as described earlier.  
-**Close the game and Steam before continuing.**
+**Close the game and Steam before continuing. Do not just close Steam, kill it entirely.**
 
 4. Switch the GPU driver back to VFIO using the `sudo gpu-vfio` script.  
 Expected output:
