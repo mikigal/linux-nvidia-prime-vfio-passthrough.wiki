@@ -69,7 +69,7 @@ Note these values - you will need them later:
 ### Modifying the scripts
 The scripts provided in the repository may need to be modified a little if your PCIe GPU address isn't `01:00.0`.
 
-Open the downloaded scripts (`gpu-check.sh`, `gpu-nvidia.sh`, `gpu-prime.sh` and `gpu-vfio.sh`) and look for this line:
+Open the downloaded scripts (`gpu-check`, `gpu-nvidia-processes`, `gpu-nvidia`, `gpu-prime` and `gpu-vfio`) and look for this line:
 ```bash
 # GPU PCIe address
 GPU="01:00.0"
