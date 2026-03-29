@@ -39,12 +39,14 @@ sudo chmod +x /etc/libvirt/hooks/qemu.d/VM_NAME/release/end/revert.sh
 
 5. Start your VM and run `gpu-check`. Expected output:
 ```bash
-❯ gpu-check
+❯ sudo gpu-check
 Driver in use: vfio-pci
 ```
 
 6. Stop your VM and run `gpu-check` again. Expected output:
 ```bash
-❯ gpu-check
+❯ sudo gpu-check
 Driver in use: nvidia
+NVIDIA GPU is not used by any process
+nvidia-persistenced is working
 ```
