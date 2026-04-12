@@ -60,7 +60,7 @@ Group 13:
 ```
 
 If your IOMMU groups look correct, you can continue.  
-If not, try moving the NVIDIA GPU to a different PCIe slot. If that doesn't help, workarounds may exist, but they are not covered in this guide.
+If not, try moving the NVIDIA GPU to a different PCIe slot. If that doesn't help, workarounds may exist, but they are not covered in this guide. (Look for ACS kernel patch)
 
 Note these values - you will need them later:
 - PCIe addresses (in this example: `01:00.0` and `01:00.1`)
