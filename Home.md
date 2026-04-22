@@ -20,7 +20,7 @@ https://www.youtube.com/watch?v=KDzlMwB48c4
 This guide is written based on my setup - Arch Linux (KDE + SDDM, Wayland), AMD dGPU (RX 6600) as the primary GPU for Linux and NVIDIA dGPU (RTX 5080) is secondary (for games and Windows VM). As long as you have an AMD dGPU/iGPU and Nvidia dGPU you can safely follow this guide without changing anything.
 
 ### Known issues
-- We couldn't make GNOME + GDM work with this setup, probably because of some environment variables that we're unaware of. This is something we could improve in the future in this guide.
+- We couldn't make GNOME + GDM work with this setup, probably because of some environment variables that we're unaware of. This is something we could improve in the future in this guide. Possible workaround: [#2](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/issues/2)
 - NVENC AV1 doesn't work properly in OBS for the moment
 - Jellyfin app always binds to NVIDIA GPU, workaround: use Jellyfin in your browser instead of application
 - Gamescope currently does not work with PRIME offloading. Possible workaround: [#1](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/issues/1)
