@@ -17,7 +17,7 @@ From that point on, you can launch those applications from the GUI using the NVI
 
 - **Important:** Steam itself (the launcher) must also be started with `gpu-prime`
 
-### Looking Glass
+### Windows VM
 You can configure Looking Glass to start in fullscreen mode and select key for locking mouse cursor inside VM
 
 ```bash
@@ -32,5 +32,8 @@ fullScreen=yes
 [input]
 escapeKey=SELECTED_KEY
 ```
+
+> [!TIP]
+> You can launch the Windows VM with a single click from the taskbar. Check the part of the guide related to [DVMM tool](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/wiki/Optional-enhancement:-DVMM)
 
 Most games require locking the mouse cursor inside the VM, otherwise the cursor may move outside the VM window if you have multiple displays. You have to press the selected key while inside the VM to lock/unlock the cursor. To release the cursor, press the key again.
