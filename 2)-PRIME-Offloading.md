@@ -6,7 +6,8 @@ sudo pacman -S mesa vulkan-radeon \
     lib32-mesa lib32-nvidia-utils \
     libva libva-utils \
     linux-headers dkms \
-    xorg-xwayland
+    xorg-xwayland \
+    gamemode
 ```
 
 **Important:** You must use open-source NVIDIA drivers. If you are using a custom kernel (e.g. linux-zen), install `nvidia-open-dkms` instead of `nvidia-open`.
