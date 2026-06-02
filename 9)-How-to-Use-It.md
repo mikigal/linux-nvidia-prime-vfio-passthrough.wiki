@@ -1,4 +1,4 @@
-### How to Use It
+### Linux games and applications
 
 After completing the installation, a few additional tweaks are needed for a smoother workflow.
 
@@ -17,4 +17,20 @@ From that point on, you can launch those applications from the GUI using the NVI
 
 - **Important:** Steam itself (the launcher) must also be started with `gpu-prime`
 
-3. You can launch Looking Glass from the GUI in fullscreen mode, while resolution-related parameters are configured in its configuration file.
+### Looking Glass
+You can configure Looking Glass to start in fullscreen mode and select key for locking mouse cursor inside VM
+
+```bash
+# /etc/looking-glass-client.ini
+# Replace DISPLAY_WIDTH and DISPLAY_HEIGHT with your display's resolution
+# Replace SELECTED_KEY with key name, you can get names by running looking-glass-client -m help
+
+[win]
+size=DISPLAY_WIDTHxDISPLAY_HEIGHT
+fullScreen=yes
+
+[input]
+escapeKey=SELECTED_KEY
+```
+
+Most games require locking the mouse cursor inside the VM, otherwise the cursor may move outside the VM window if you have multiple displays. You have to press the selected key while inside the VM to lock/unlock the cursor. To release the cursor, press the key again.
