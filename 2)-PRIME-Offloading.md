@@ -35,6 +35,8 @@ __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
 VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.json
 LIBVA_DRIVER_NAME=radeonsi
 __GLX_VENDOR_LIBRARY_NAME=mesa
+
+GAMEMODERUNEXEC="env __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia LIBVA_DRIVER_NAME=nvidia __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json PROTON_NVIDIA_LIBS=1 PROTON_DLSS_UPGRADE=1"
 ```
 
 3. Run `sudo mkinitcpio -P` and reboot your system.
