@@ -46,7 +46,7 @@ After rebooting, install Steam (the easiest way to test PRIME).
 
 1. Run Steam using `gpu-prime steam`
 2. Once launched, check `nvidia-smi` - you should see the Steam process.
-3. Install any game (native or well-supported via Proton) and add the following launch options in game settings: 
+3. Install any game (native or well-supported via Proton) and add the following launch options in game settings (gamemode will automatically add required environment variables set it /etc/environment.d/envvars.conf): 
 ```
 gamemoderun %command%
 ```
