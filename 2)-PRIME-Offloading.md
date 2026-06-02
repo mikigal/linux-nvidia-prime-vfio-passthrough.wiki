@@ -48,6 +48,6 @@ After rebooting, install Steam (the easiest way to test PRIME).
 2. Once launched, check `nvidia-smi` - you should see the Steam process.
 3. Install any game (native or well-supported via Proton) and add the following launch options in game settings: 
 ```
-__NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia LIBVA_DRIVER_NAME=nvidia __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+gamemoderun %command%
 ```
 4. Verify again using `nvidia-smi` and in-game performance if the NVIDIA GPU is being used. If everything works at this stage and you see Steam and game in `nvidia-smi`, you can continue.
