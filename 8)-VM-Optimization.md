@@ -27,6 +27,9 @@ echo 0 > /proc/sys/vm/nr_hugepages
 Replace `MEM` with half of the RAM assigned to the VM, rounded up to the nearest 500.  
 Example: `MEM = 24576 / 2 = 12288`, rounded up to `12500` for a VM with `24576 MB` of RAM.
 
+> [!WARNING]
+> The selected amount of RAM will be instantly reserved by hugepages when you start a VM. Make sure this amount of RAM is always available, otherwise the VM will not start.
+
 4. Go to **CPUs** in the VM settings, enable `Manually set CPU topology`, and set:
 ```text
 Sockets: 1
