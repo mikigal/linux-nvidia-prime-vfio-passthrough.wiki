@@ -4,7 +4,7 @@ After completing the installation, a few additional tweaks are needed for a smoo
 
 1. For every Steam game you want to run on Linux using the NVIDIA GPU, add the following launch parameters (you can also include any additional Proton parameters if needed):
 ```bash
-__NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia LIBVA_DRIVER_NAME=nvidia __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json
+gamemoderun %command%
 ```
 
 2. For desktop applications that you want to run on the NVIDIA GPU, open the KDE Menu Editor and prepend the executable with `gpu-prime`, for example: `gpu-prime /usr/bin/steam`
