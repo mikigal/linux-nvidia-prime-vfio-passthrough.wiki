@@ -40,6 +40,27 @@ kvmfr
 options kvmfr static_size_mb=SIZE
 ```
 
+```bash
+# /etc/looking-glass-client.ini
+# Replace DISPLAY_WIDTH and DISPLAY_HEIGHT with your display's resolution
+# Replace SELECTED_KEY with key name, you can get names by running looking-glass-client -m help
+
+[win]
+size=DISPLAY_WIDTHxDISPLAY_HEIGHT
+fullScreen=yes
+
+[input]
+escapeKey=SELECTED_KEY
+
+[lgmp]
+allowDMA=yes
+
+[spice]
+enable=yes
+audio=yes
+usbAudio=yes
+```
+
 5. Edit the QEMU configuration - uncomment `cgroup_device_acl` and add `"/dev/kvmfr0"`. After modification, this section should look like this:
 
 ```bash
