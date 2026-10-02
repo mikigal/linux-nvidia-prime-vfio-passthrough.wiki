@@ -13,7 +13,7 @@ sudo pacman -S mesa vulkan-radeon \
 **Important:** You must use open-source NVIDIA drivers. If you are using a custom kernel (e.g. linux-zen), install `nvidia-open-dkms` instead of `nvidia-open`.
 
 ### Configuration
-1. Create the following files (create directories if they don't exist) and add the required values:
+1. Edit the following files (or create them and directories if they don't exist) and add the required values:
 
 ```bash
 # /etc/sddm.conf.d/10-wayland.conf
@@ -32,11 +32,11 @@ CompositorCommand=kwin_wayland --drm --no-lockscreen --no-global-shortcuts
 # Use AMD as the default GPU
 
 __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
-VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/radeon_icd.json
+VK_LOADER_DRIVERS_SELECT=*radeon*
 LIBVA_DRIVER_NAME=radeonsi
 __GLX_VENDOR_LIBRARY_NAME=mesa
 
-GAMEMODERUNEXEC="env __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia LIBVA_DRIVER_NAME=nvidia __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/nvidia_icd.json PROTON_NVIDIA_LIBS=1 PROTON_DLSS_UPGRADE=1"
+GAMEMODERUNEXEC="env __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia LIBVA_DRIVER_NAME=nvidia __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json VK_LOADER_DRIVERS_SELECT=*nvidia* PROTON_NVIDIA_LIBS=1 PROTON_DLSS_UPGRADE=1"
 ```
 
 3. Run `sudo mkinitcpio -P` and reboot your system.
