@@ -3,41 +3,7 @@ Do not skip this section - with all optimizations applied, this VM is reaaaaaall
 
 1. Open the XML editor for your VM.
 
-2. Add the following to the `domain` section:
-```xml
-<memoryBacking>
-  <hugepages/>
-</memoryBacking>
-```
-
-3. Add the following lines to the QEMU hooks to enable hugepages on the host:
-
-```bash
-# /etc/libvirt/hooks/qemu.d/win11/prepare/begin/start.sh
-
-echo MEM > /proc/sys/vm/nr_hugepages
-```
-
-```bash
-# /etc/libvirt/hooks/qemu.d/win11/release/end/revert.sh
-
-echo 0 > /proc/sys/vm/nr_hugepages
-```
-
-Replace `MEM` with half of the RAM assigned to the VM, rounded up to the nearest 500.  
-Example: `MEM = 24576 / 2 = 12288`, rounded up to `12500` for a VM with `24576 MB` of RAM.
-
-> [!WARNING]
-> The selected amount of RAM will be instantly reserved by hugepages when you start a VM. Make sure this amount of RAM is always available, otherwise the VM will not start.
-
-4. Go to **CPUs** in the VM settings, enable `Manually set CPU topology`, and set:
-```text
-Sockets: 1
-Threads: 2
-Cores: Number of physical CPU cores assigned to the VM (not threads)
-```
-
-5. Run `lscpu -e`. Example output:
+2. Run `lscpu -e`. Example output:
 ```bash
 ❯ lscpu -e
 CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE    MAXMHZ   MINMHZ       MHZ
@@ -59,24 +25,54 @@ CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE    MAXMHZ   MINMHZ       MHZ
  15    0      0    7 7:7:7:0          yes 5455.9448 624.4760 4240.4390
 ```
 
-6. Add CPU pinning to your VM. You need to choose thread pairs based on the `CORE` column, for example `2 and 10`, `3 and 11`, etc. You need to choose as many threads as you assigned to the VM. Example XML for the `lscpu -e` output above with 6 cores assigned to the VM (12 threads). In `emulatorpin`, set 2 or 4 threads that you leave for the host:
+3. Add CPU pinning to your VM. You need to choose thread pairs based on the `CORE` column, for example `2 and 10`, `3 and 11`, etc. You need to choose as many threads as you assigned to the VM. Example XML for the `lscpu -e` output above with 7 cores assigned to the VM (12 threads). In `emulatorpin`, set 2 or 4 threads that you leave for the host:
 ```xml
-<vcpu placement="static">12</vcpu>
+<vcpu placement="static">14</vcpu>
 <cputune>
-  <vcpupin vcpu="0" cpuset="2"/>
-  <vcpupin vcpu="1" cpuset="10"/>
-  <vcpupin vcpu="2" cpuset="3"/>
-  <vcpupin vcpu="3" cpuset="11"/>
-  <vcpupin vcpu="4" cpuset="4"/>
-  <vcpupin vcpu="5" cpuset="12"/>
-  <vcpupin vcpu="6" cpuset="5"/>
-  <vcpupin vcpu="7" cpuset="13"/>
-  <vcpupin vcpu="8" cpuset="6"/>
-  <vcpupin vcpu="9" cpuset="14"/>
-  <vcpupin vcpu="10" cpuset="7"/>
-  <vcpupin vcpu="11" cpuset="15"/>
-  <emulatorpin cpuset="0-1,8-9"/>
+  <vcpupin vcpu="0" cpuset="1"/>
+  <vcpupin vcpu="1" cpuset="9"/>
+  <vcpupin vcpu="2" cpuset="2"/>
+  <vcpupin vcpu="3" cpuset="10"/>
+  <vcpupin vcpu="4" cpuset="3"/>
+  <vcpupin vcpu="5" cpuset="11"/>
+  <vcpupin vcpu="6" cpuset="4"/>
+  <vcpupin vcpu="7" cpuset="12"/>
+  <vcpupin vcpu="8" cpuset="5"/>
+  <vcpupin vcpu="9" cpuset="13"/>
+  <vcpupin vcpu="10" cpuset="6"/>
+  <vcpupin vcpu="11" cpuset="14"/>
+  <vcpupin vcpu="12" cpuset="7"/>
+  <vcpupin vcpu="13" cpuset="15"/>
+  <emulatorpin cpuset="0,8"/>
+  <iothreadpin iothread="1" cpuset="0,8"/>
 </cputune>
 ```
 
-7. Reboot your system and verify that the VM works correctly.
+4. Add the following to the `domain` section:
+```xml
+<memoryBacking>
+  <hugepages/>
+</memoryBacking>
+```
+
+5. Add the following lines to the QEMU hooks to enable hugepages on the host:
+
+```bash
+# /etc/libvirt/hooks/qemu.d/win11/prepare/begin/start.sh
+
+echo MEM > /proc/sys/vm/nr_hugepages
+```
+
+```bash
+# /etc/libvirt/hooks/qemu.d/win11/release/end/revert.sh
+
+echo 0 > /proc/sys/vm/nr_hugepages
+```
+
+Replace `MEM` with half of the RAM assigned to the VM, rounded up to the nearest 500.  
+Example: `MEM = 24576 / 2 = 12288`, rounded up to `12500` for a VM with `24576 MB` of RAM.
+
+> [!WARNING]
+> The selected amount of RAM will be instantly reserved by hugepages when you start a VM. Make sure this amount of RAM is always available, otherwise the VM will not start.
+
+6. Reboot your system and verify that the VM works correctly.
