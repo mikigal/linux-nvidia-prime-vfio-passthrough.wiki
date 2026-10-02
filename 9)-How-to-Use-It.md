@@ -12,10 +12,10 @@ gamemoderun %command%
 
 From that point on, you can launch those applications from the GUI using the NVIDIA GPU. For other window managers or desktop environments, refer to their documentation on editing application launchers.
 
+**Important:** Steam itself (the launcher) must also be started with `gpu-prime`
+
 > [!TIP]
 > If you launch games not from Steam but from app icons directly, you also have to add `gpu-prime` to that particular game!
-
-- **Important:** Steam itself (the launcher) must also be started with `gpu-prime`
 
 > [!TIP]
 > You can launch the Windows VM with a single click from the taskbar. Check the part of the guide related to [DVMM tool](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/wiki/Optional-enhancement:-DVMM)
