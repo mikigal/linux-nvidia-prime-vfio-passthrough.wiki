@@ -42,6 +42,13 @@ LIBVA_DRIVER_NAME=radeonsi
 __GLX_VENDOR_LIBRARY_NAME=mesa
 
 GAMEMODERUNEXEC="env __NV_PRIME_RENDER_OFFLOAD=1 __VK_LAYER_NV_optimus=NVIDIA_only __GLX_VENDOR_LIBRARY_NAME=nvidia LIBVA_DRIVER_NAME=nvidia __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json VK_LOADER_DRIVERS_SELECT=*nvidia* PROTON_NVIDIA_LIBS=1 PROTON_DLSS_UPGRADE=1"
+
+# These two variables are especially for KDE Plasma 6.7 or newer, if you use other WM don't use them
+# Replace XX:XX.X with PCIe address of AMD GPU noted from check-iommu-groups.sh scripts
+# IMPORTANT: KWIN_DRM_DEVICES MUST have \ before :, it's not typo
+# IMPORTANT: These variables must be wrapped in "" 
+KWIN_DRM_DEVICES="/dev/dri/by-path/pci-0000\:XX\:XX.X-card"
+KWIN_RENDER_NODES="/dev/dri/by-path/pci-0000:XX:XX.X-render"
 ```
 
 3. Run `sudo mkinitcpio -P` and reboot your system.
