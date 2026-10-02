@@ -13,6 +13,10 @@ sudo pacman -S mesa vulkan-radeon \
 > [!WARNING]
 > You must use open-source NVIDIA drivers. If you are using a custom kernel (e.g. linux-zen or linux-catchyos), install `nvidia-open-dkms` instead of `nvidia-open`
 
+> [!WARNING]
+> If you use Fedora check this guide about installing NVIDIA drivers [https://github.com/roworu/nvidia-fedora-secureboot](https://github.com/roworu/nvidia-fedora-secureboot)
+
+
 ### Configuration
 1. Edit the following files (or create them and directories if they don't exist) and add the required values:
 
