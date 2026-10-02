@@ -59,7 +59,6 @@ options vfio-pci ids=VID:PID,VID:PID
 vfio
 vfio_iommu_type1
 vfio_pci
-vfio_virqfd
 ```
 
 Run `sudo mkinitcpio -P` and reboot your system.
