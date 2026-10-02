@@ -11,7 +11,7 @@ sudo pacman -S mesa vulkan-radeon \
 ```
 
 > [!WARNING]
-> You must use open-source NVIDIA drivers. If you are using a custom kernel (e.g. linux-zen), install `nvidia-open-dkms` instead of `nvidia-open`
+> You must use open-source NVIDIA drivers. If you are using a custom kernel (e.g. linux-zen or linux-catchyos), install `nvidia-open-dkms` instead of `nvidia-open`
 
 ### Configuration
 1. Edit the following files (or create them and directories if they don't exist) and add the required values:
