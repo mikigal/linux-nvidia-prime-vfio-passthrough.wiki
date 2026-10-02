@@ -7,7 +7,10 @@ Before starting, you need to have:
 - Valid IOMMU groups for passthrough (see [IOMMU Groups Verification](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/wiki/1\)-Requirements#iommu-groups-verification))
 
 > [!NOTE]
-> Keep in mind this guide was tested on and written mainly for **Arch Linux** and **KDE Plasma 6**. It can work on other display environments or distros but it wasn't tested and you will have to use different commands or modify different files for certain steps.
+> Keep in mind this guide was tested on and written mainly for **Arch Linux (with additional Fedora support)** and **KDE Plasma 6.7**. It can work on other display environments or distros but it wasn't tested and you will have to use different commands or modify different files for certain steps.
+
+> [!CAUTION]
+> For Fedora keep in my to use `sudo dracut --force --regenerate-all` instead of `mkinitcpio -P`
 
 > [!CAUTION]
 > IOMMU has to be enabled in your BIOS for this to work. Also it's important that you disable all DMA protections like pre-boot DMA protection or kernel DMA protection. (Those options are generally rare and mostly found on X870 chipsets)
