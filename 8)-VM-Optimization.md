@@ -60,6 +60,7 @@ CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE    MAXMHZ   MINMHZ       MHZ
 ```bash
 # /etc/libvirt/hooks/qemu.d/win11/prepare/begin/start.sh
 # Replace A and B with thread numbers left for host based on configuration made in step 3. In this example it should be 0,8. If you left more than 2 threads for host simply add more here
+
 echo MEM > /proc/sys/vm/nr_hugepages
 systemctl set-property --runtime user.slice AllowedCPUs=A,B
 systemctl set-property --runtime system.slice AllowedCPUs=A,B
