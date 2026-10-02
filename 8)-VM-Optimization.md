@@ -59,14 +59,21 @@ CPU NODE SOCKET CORE L1d:L1i:L2:L3 ONLINE    MAXMHZ   MINMHZ       MHZ
 
 ```bash
 # /etc/libvirt/hooks/qemu.d/win11/prepare/begin/start.sh
-
+# Replace A and B with thread numbers left for host based on configuration made in step 3. In this example it should be 0,8. If you left more than 2 threads for host simply add more here
 echo MEM > /proc/sys/vm/nr_hugepages
+systemctl set-property --runtime user.slice AllowedCPUs=A,B
+systemctl set-property --runtime system.slice AllowedCPUs=A,B
+systemctl set-property --runtime init.scope AllowedCPUs=A,B
 ```
 
 ```bash
 # /etc/libvirt/hooks/qemu.d/win11/release/end/revert.sh
+# Replace X with number of you threads - 1, e. g. if you CPU has 16 cores set X to 15
 
 echo 0 > /proc/sys/vm/nr_hugepages
+systemctl set-property --runtime user.slice AllowedCPUs=0-X
+systemctl set-property --runtime system.slice AllowedCPUs=0-X
+systemctl set-property --runtime init.scope AllowedCPUs=0-X
 ```
 
 Replace `MEM` with half of the RAM assigned to the VM, rounded up to the nearest 500.  
