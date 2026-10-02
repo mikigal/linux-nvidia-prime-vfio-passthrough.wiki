@@ -1,5 +1,6 @@
 ### Requirements
 Before starting, you need to have:
+- Basic Linux knowledge
 - 2 GPUs - an NVIDIA dGPU and any non-NVIDIA dGPU/iGPU (preferably AMD but Intel should be fine too with minor tweaks, we unfortunately don't cover Intel in this guide since we have no way of testing it, please free to contribute your setups).
 - A clean Linux installation with a working KDE + SDDM on Wayland, without NVIDIA GPU drivers or additional kernel modules installed.
 - Displays that are connected to the AMD dGPU or iGPU
