@@ -55,12 +55,12 @@
 
 10. Modify the `clock` section so it looks like this:
 ```xml
- <clock offset="localtime">
-    <timer name="rtc" tickpolicy="catchup"/>
-    <timer name="pit" tickpolicy="delay"/>
-    <timer name="hpet" present="no"/>
-    <timer name="hypervclock" present="yes"/>
-  </clock>
+<clock offset="localtime">
+  <timer name="rtc" tickpolicy="catchup"/>
+  <timer name="pit" tickpolicy="delay"/>
+  <timer name="hpet" present="no"/>
+  <timer name="hypervclock" present="yes"/>
+</clock>
 ```
 
 11. Modify **Devices -> Disk** so it looks like this (remember to set your own path to the VM disk):
