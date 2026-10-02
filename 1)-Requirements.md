@@ -37,7 +37,7 @@ Download all scripts from this repository, make them executable (`chmod +x`) - y
 ### IOMMU Groups Verification
 There are specific requirements for IOMMU groups - no other devices can share a group with NVIDIA (because all devices in the group must be passed through together).
 
-Run the `check-iommu-groups.sh` script and locate any groups containing NVIDIA devices.
+Run the `check-iommu-groups.sh` script and locate any groups containing NVIDIA and AMD GPUs.
 
 Example where you can proceed:
 ```bash
@@ -45,6 +45,17 @@ Example where you can proceed:
 Group 13:
 01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GB203 [GeForce RTX 5080] [10de:2c02] (rev a1)
 01:00.1 Audio device [0403]: NVIDIA Corporation GB203 High Definition Audio Controller [10de:22e9] (rev a1)
+
+# AMD GPU is here with ID 12:00.0
+Group 21:
+0d:00.0 Network controller [0280]: Realtek Semiconductor Co., Ltd. RTL8922AE 802.11be PCIe Wireless Network Adapter [10ec:8922] (rev 01)
+0e:00.0 Ethernet controller [0200]: Realtek Semiconductor Co., Ltd. RTL8125 2.5GbE Controller [10ec:8125] (rev 0c)
+10:00.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 10 XL Upstream Port of PCI Express Switch [1002:1478] (rev c7)
+11:00.0 PCI bridge [0604]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 10 XL Downstream Port of PCI Express Switch [1002:1479]
+12:00.0 VGA compatible controller [0300]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 23 [Radeon RX 6600/6600 XT/6600M] [1002:73ff] (rev c7)
+12:00.1 Audio device [0403]: Advanced Micro Devices, Inc. [AMD/ATI] Navi 21/23 HDMI/DP Audio Controller [1002:ab28]
+13:00.0 USB controller [0c03]: Advanced Micro Devices, Inc. [AMD] 800 Series Chipset USB 3.x XHCI Controller [1022:43fd] (rev 01)
+14:00.0 SATA controller [0106]: Advanced Micro Devices, Inc. [AMD] 600 Series Chipset SATA Controller [1022:43f6] (rev 01)]
 
 # There are multiple groups with NVIDIA devices, but each group contains only NVIDIA devices
 Group 13:
@@ -67,7 +78,8 @@ If your IOMMU groups look correct, you can continue.
 If not, try moving the NVIDIA GPU to a different PCIe slot. If that doesn't help, workarounds may exist, but they are not covered in this guide. (Look for ACS kernel patch)
 
 Note these values - you will need them later:
-- PCIe addresses (in this example: `01:00.0` and `01:00.1`)
+- NVIDIA PCIe addresses (in this example: `01:00.0` and `01:00.1`)
+- AMD GPU PCIe address (in this example `12:00.0`)
 - Vendor and Product IDs (in this example: `10de:2c02` and `10de:22e9`)
 
 ### Modifying the scripts
