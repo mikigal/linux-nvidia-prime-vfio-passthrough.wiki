@@ -3,6 +3,7 @@ Up to this point, the driver bound to the NVIDIA GPU after boot has been VFIO, s
 
 1. Create a systemd service:
 ```ini
+# /etc/systemd/system/nvidia-autostart.service
 [Unit]
 Description=Switch to NVIDIA after boot
 After=user@1000.service
