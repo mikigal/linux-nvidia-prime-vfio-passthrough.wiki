@@ -5,7 +5,7 @@
 
 3. Go to Overview and verify if `Chipset` is set to `Q35` and `Firmware` is set to `UEFI`
 
-4. Remove the `USB Redirector 1`, `USB Redirector 2`, and `Tablet` devices, then save the settings.
+4. Remove the `USB Redirector 2` and `Tablet` devices, then save the settings.
 
 5. Download the latest VirtIO drivers ISO from here: https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/?C=M;O=D and attach it to the VM as a CD image.
 
@@ -16,7 +16,12 @@
 
 7. Make sure the mode parameter in the `cpu` section is set to `host-passthrough`.
 
-8. Modify the `features` section so it looks like this:
+8. Add to `domain` section:
+```xml
+<iothreads>1</iothreads>
+```
+
+9. Modify the `features` section so it looks like this:
 ```xml
 <features>
   <acpi/>
@@ -43,7 +48,10 @@
 </features>
 ```
 
-9. Modify the `cpu` section so it looks like this (replace CORES to number of **physical CPU cores** assigned to VM):
+> [!WARNING]
+> Make sure you DO NOT have `<avic state="on"/>` in features section. It causes MASSIVE performance drop in VM
+
+10. Modify the `cpu` section so it looks like this (replace CORES to number of **physical CPU cores** assigned to VM):
 ```xml
 <cpu mode="host-passthrough" check="none" migratable="off">
   <topology sockets="1" dies="1" clusters="1" cores="CORES" threads="2"/>
@@ -53,7 +61,7 @@
 </cpu>
 ```
 
-10. Modify the `clock` section so it looks like this:
+11. Modify the `clock` section so it looks like this:
 ```xml
 <clock offset="localtime">
   <timer name="rtc" tickpolicy="catchup"/>
@@ -63,16 +71,16 @@
 </clock>
 ```
 
-11. Modify **Devices -> Disk** so it looks like this (remember to set your own path to the VM disk):
+12. Modify **Devices -> Disk** so it looks like this (remember to set your own path to the VM disk):
 ```xml
 <disk type="file" device="disk">
-  <driver name="qemu" type="qcow2" cache="none" io="native" discard="unmap"/>
+  <driver name="qemu" type="qcow2" cache="none" io="native" discard="unmap" iothread="1"/>
   <source file="/path/to/disk.qcow2"/>
   <target dev="vda" bus="virtio"/>
 </disk>
 ```
 
-12. In the **Devices** section, add:
+13. In the **Devices** section, add:
 ```xml
 <input type='mouse' bus='virtio'/>
 <input type='keyboard' bus='virtio'/>
@@ -80,12 +88,12 @@
 > [!TIP]
 > It's expected you won't be able to remove PS/2 mouse and keyboard devices. Leave them as they are.
 
-13. Modify the `memballoon` section so it looks like this:
+14. Modify the `memballoon` section so it looks like this:
 ```xml
 <memballoon model="none"/>
 ```
 
-14. In the **Domain** section, add:
+15. In the **Domain** section, add:
 ```xml
 <qemu:commandline>
   <qemu:arg value="-device"/>
@@ -98,16 +106,16 @@
 Replace `SIZE_HERE` with the selected KVMFR memory size * 1024 * 1024.  
 For example, for 32 MB: `SIZE_HERE = 32 * 1024 * 1024 = 33554432`
 
-15. Add your dedicated (passthrough) GPU to the VM using Add Hardware -> PCI. Keep in mind to add all IOMMU group devices (for example a GPU Audio Driver).
+16. Add your dedicated (passthrough) GPU to the VM using Add Hardware -> PCI. Keep in mind to add all IOMMU group devices (for example a GPU Audio Driver).
 
 > [!WARNING]
 > If you notice your GPU doesn't handle passthrough well (you see weird bugs, the VM not working at all or you have an nvidia reset bug) it's recommended that you dump and modify your GPU ROM (vBIOS) and include it to your GPU device XML settings. It won't be covered in this tutorial, but we recommend this one: [GPU ROM dumping tutorial by risingprismtv](https://gitlab.com/risingprismtv/single-gpu-passthrough/-/wikis/6\)-Preparation-and-placing-of-the-ROM-file). Keep in mind this might NOT be necessary for your GPU, and it often isn't for Blackwell GPUs (RTX 5000). Older or mobile Nvidia GPUs might also need some extra steps covered [here](https://gitlab.com/risingprismtv/single-gpu-passthrough/-/wikis/8b\)-\(Optional\)-Older-NVidia-GPUs-extra-step-and-mobile-cards).
 
-16. Switch to VFIO driver using `sudo gpu-vfio`
+17. Switch to VFIO driver using `sudo gpu-vfio`
 
-17. Save the changes, start the VM and install Windows.
+18. Save the changes, start the VM and install Windows.
 
-18. While selecting drive to install Windows you will notice there's no avaiable drive. You need to install VirtIO controller driver - follow the instructions
+19. While selecting drive to install Windows you will notice there's no avaiable drive. You need to install VirtIO controller driver - follow the instructions
 ![Missing drive](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/blob/main/images/disk-virtio-1.png)
 ![Pick VirtIO driver files](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/blob/main/images/disk-virtio-2.png)
 ![Install driver](https://github.com/mikigal/linux-nvidia-prime-vfio-passthrough/blob/main/images/disk-virtio-3.png)
