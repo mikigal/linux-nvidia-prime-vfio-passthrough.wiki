@@ -4,7 +4,7 @@
 - The user can run any application on the NVIDIA GPU using PRIME offloading without reconnecting monitors
 - It is possible to run a Windows virtual machine with NVIDIA GPU PCIe passthrough without requiring a system reboot
 - VM display is handled via Looking Glass with clipboard, high refresh rate and HDR support
-- Minimal performance cost and latency - in testing, I achieved only around 5% lower GPU and CPU performance in the VM compared to bare-metal Windows, and the latency is imperceptible. PRIME offloading does not affect performance at all
+- Minimal performance cost and latency - in testing, I achieved only around 10% lower performance in games (mainly in games based on Unreal Engine 5 due to high CPU usage) in the VM compared to bare-metal Windows, and the latency is imperceptible. PRIME offloading does not affect performance at all
 
 ### Presentation
 
